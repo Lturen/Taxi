@@ -6,10 +6,12 @@ SIVUSTON OMAT KUVAT (näihin viitataan HTML:ssä ja CSS:ssä)
   Headerlogo.png         Logo navipalkissa ja alatunnisteessa. Taustan
                          sävy on sama #071923 kuin tumman palkin, joten
                          logo sulautuu siihen saumattomasti.
-  favicon.png            Selaimen välilehden kuvake (logon tunnus).
   taksi-satama.jpg       Etusivun hero-kuva + kuljettajasivun otsikkotausta.
   taksi-jarvi.jpg        "Miksi valita" -osion taustakuva.
   mikko-muttilainen.jpg  Mikon kuva kuljettajakortissa.
+  og-kuva.jpg            Esikatselukuva, joka näkyy kun sivuston linkki
+                         jaetaan WhatsAppissa, Facebookissa tai LinkedInissä.
+                         Koko 1200 x 630 – älä muuta mittoja.
 
   alkuperaiset/          Alkuperäiset pakkaamattomat valokuvat (n. 2,9 Mt).
                          Näitä ei käytetä sivustolla – voit poistaa kansion
@@ -17,6 +19,29 @@ SIVUSTON OMAT KUVAT (näihin viitataan HTML:ssä ja CSS:ssä)
 
 Kuvat on pienennetty verkkokäyttöön: yhteensä n. 0,5 Mt alkuperäisen
 2,9 Mt sijaan. Jos vaihdat kuvan, pidä tiedostonimi samana.
+
+
+SELAIMEN JA HAKUKONEEN KUVAKKEET
+
+Kaikki kuvakkeet on tehty tiedostosta Headerlogo.png.
+
+  favicon.ico            Selaimen välilehti, sisältää koot 16, 32 ja 48 px.
+                         Sama tiedosto on kopiona sivuston juuressa, koska
+                         Google hakee hakutuloksen kuvakkeen osoitteesta
+                         /favicon.ico.
+  favicon-32.png         Selaimen välilehti, 32 px.
+  favicon.png            512 px. Tästä Google ottaa hakutuloksessa näkyvän
+                         pienen pallukan. Näyttää koko logon tekstin kera.
+  apple-touch-icon.png   180 px. iPhonen ja iPadin kotinäytön kuvake.
+
+  alkuperaiset/favicon-vanha.png   Aiempi 128 px kuvake, jos haluat palata.
+
+Pienissä koissa (16-48 px) kuvake näyttää vain logon tiekuvion, koska koko
+logo teksteineen ei erotu niin pienenä. Isoissa koissa näkyy koko logo.
+
+Jos logo vaihtuu, tee kuvakkeet uudelleen samoista rajauksista:
+tiekuvio = alue (37, 9)-(206, 140), koko logo = alue (37, 9)-(324, 140),
+tausta #071923, reunoille noin 6-10 % marginaali.
 
 
 KULJETTAJIEN KUVAT

@@ -1,0 +1,12 @@
+# robots.txt – ohje hakukoneiden roboteille
+# Sivusto: https://taksimikkeli.com
+
+User-agent: *
+Allow: /
+
+# Huom: admin.html on tarkoituksella sallittu robotille, jotta se näkee
+# sivun <meta name="robots" content="noindex">-merkinnän. Jos sivu estetään
+# tässä tiedostossa, robotti ei pääse lukemaan noindex-merkintää eikä sivu
+# välttämättä poistu hakutuloksista.
+
+Sitemap: https://taksimikkeli.com/sitemap.xml

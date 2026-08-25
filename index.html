@@ -3,18 +3,124 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ============ PERUSTIEDOT ============ -->
   <title>Taksi Mikkeli – Luotettava kyyti nopeasti | Kela-taksi Mikkeli</title>
   <meta name="description" content="Taksi Mikkelissä nopeasti, turvallisesti ja ajallaan. Kela-kyydit, ennakkovaraukset, pitkät matkat ja yritysajot. Soita 040 511 8663.">
-  <meta name="keywords" content="taksi Mikkeli, Kela-taksi Mikkeli, taksikuljetus, ennakkovaraus, tilataksi">
+  <link rel="canonical" href="https://taksimikkeli.com/">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="author" content="VO-LA Verner Oy">
+  <meta name="theme-color" content="#071923">
+  <meta name="geo.region" content="FI-04">
+  <meta name="geo.placename" content="Mikkeli">
+
+  <!-- ============ SOME-JAOT (Facebook, WhatsApp, LinkedIn) ============ -->
+  <meta property="og:site_name" content="Taksi Mikkeli – VO-LA Verner Oy">
   <meta property="og:title" content="Taksi Mikkeli – Luotettava kyyti nopeasti">
   <meta property="og:description" content="Taksi Mikkelissä nopeasti ja turvallisesti. Kela-kyydit, ennakkovaraukset ja pidemmät matkat. Soita 040 511 8663.">
-  <meta property="og:locale" content="fi_FI">
+  <meta property="og:url" content="https://taksimikkeli.com/">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="fi_FI">
+  <meta property="og:image" content="https://taksimikkeli.com/kuvat/og-kuva.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Valkoinen Mercedes-taksi järven rannalla auringonlaskussa – Taksi Mikkeli 040 511 8663">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Taksi Mikkeli – Luotettava kyyti nopeasti">
+  <meta name="twitter:description" content="Kela-kyydit, ennakkovaraukset ja pidemmät matkat Mikkelissä. Soita 040 511 8663.">
+  <meta name="twitter:image" content="https://taksimikkeli.com/kuvat/og-kuva.jpg">
+
+  <!-- ============ KUVAKKEET (selaimen välilehti ja hakutulos) ============ -->
+  <!-- Kaikki kuvakkeet on tehty tiedostosta kuvat/Headerlogo.png. -->
+  <link rel="icon" href="kuvat/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="kuvat/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="kuvat/favicon.png">
+  <link rel="apple-touch-icon" href="kuvat/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <!-- ============ TYYLIT JA FONTIT ============ -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alata&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="icon" type="image/png" href="kuvat/favicon.png">
+
+  <!-- ============ RAKENTEINEN DATA (Google, Bing) ============ -->
+  <!-- Kertoo hakukoneelle, että kyseessä on mikkeliläinen taksiyritys.
+       TÄYDENNÄ vielä: katuosoite, aukioloajat sekä Google-yritysprofiilin
+       ja Facebookin osoitteet (lisää ne "sameAs"-listaan). -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://taksimikkeli.com/#sivusto",
+        "url": "https://taksimikkeli.com/",
+        "name": "Taksi Mikkeli – VO-LA Verner Oy",
+        "inLanguage": "fi-FI",
+        "publisher": { "@id": "https://taksimikkeli.com/#yritys" }
+      },
+      {
+        "@type": ["LocalBusiness", "TaxiService"],
+        "@id": "https://taksimikkeli.com/#yritys",
+        "name": "VO-LA Verner Oy",
+        "alternateName": "Taksi Mikkeli",
+        "description": "Paikallinen taksipalvelu Mikkelissä: arjen kyydit, Kela-kuljetukset, ennakkovaraukset, pitkät matkat ja yritysajot.",
+        "url": "https://taksimikkeli.com/",
+        "telephone": "+358405118663",
+        "email": "mikko@taksimikkeli.com",
+        "image": "https://taksimikkeli.com/kuvat/og-kuva.jpg",
+        "logo": "https://taksimikkeli.com/kuvat/favicon.png",
+        "priceRange": "€€",
+        "currenciesAccepted": "EUR",
+        "paymentAccepted": "Käteinen, maksukortit, lähimaksu, yrityslasku",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Mikkeli",
+          "addressRegion": "Etelä-Savo",
+          "addressCountry": "FI"
+        },
+        "geo": { "@type": "GeoCoordinates", "latitude": 61.6886, "longitude": 27.2723 },
+        "areaServed": [
+          { "@type": "City", "name": "Mikkeli" },
+          { "@type": "AdministrativeArea", "name": "Etelä-Savo" }
+        ],
+        "founder": { "@type": "Person", "name": "Mikko Muttilainen" },
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Taksipalvelut Mikkelissä",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Perustaksipalvelu", "description": "Nopea ja luotettava taksi Mikkelissä arkeen, juhlaan, asemalle, kotiin tai tapahtumiin." } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Kela-kyydit", "description": "Kela-taksikuljetukset hoitoihin, sairaalaan ja kuntoutukseen turvallisesti ja ajallaan." } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Ennakkovaraukset", "description": "Varaa taksi etukäteen ja varmista, että kyyti on paikalla juuri oikeaan aikaan." } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Pitkät matkat", "description": "Kuljetukset myös Mikkelin ulkopuolelle, esimerkiksi Savonlinnaan, Kuopioon ja Helsinkiin." } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Yritysasiakkaat", "description": "Sopimusajot, asiakaskuljetukset ja säännölliset kyydit yrityksille." } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Perhekuljetukset", "description": "Turvalliset kyydit lapsiperheille, lastenistuin ennakkovarauksella." } }
+          ]
+        },
+        "potentialAction": {
+          "@type": "ReserveAction",
+          "name": "Varaa taksi etukäteen",
+          "target": "https://taksimikkeli.com/#varaus"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://taksimikkeli.com/#ukk",
+        "inLanguage": "fi-FI",
+        "mainEntity": [
+          { "@type": "Question", "name": "Miten tilaan taksin Mikkelissä?", "acceptedAnswer": { "@type": "Answer", "text": "Voit tilata taksin soittamalla suoraan numeroon 040 511 8663. Voit myös varata kyydin etukäteen tämän sivun varauslomakkeella, jos tarvitset taksin tiettyyn aikaan." } },
+          { "@type": "Question", "name": "Paljonko taksi maksaa Mikkelissä?", "acceptedAnswer": { "@type": "Answer", "text": "Hinta muodostuu perusmaksusta sekä matkan pituudesta ja kestosta. Kerron aina arvion hinnasta jo tilauksen yhteydessä, ja pidemmistä matkoista voi sopia kiinteän hinnan." } },
+          { "@type": "Question", "name": "Voinko tilata Kela-taksin?", "acceptedAnswer": { "@type": "Answer", "text": "Kyllä. Kelan korvaamat matkat tilataan valtakunnallisesta tilausnumerosta 0800 415 700. Puhelu on ilmainen. Voit mainita tilauksen yhteydessä auton numeron 12944." } },
+          { "@type": "Question", "name": "Voiko taksin varata etukäteen?", "acceptedAnswer": { "@type": "Answer", "text": "Voi. Ennakkovaraus kannattaa tehdä erityisesti aamun aikaisiin lähtöihin, lentokenttäkuljetuksiin ja juhlapyhinä. Soita 040 511 8663 tai täytä varauslomake." } },
+          { "@type": "Question", "name": "Voiko taksissa maksaa kortilla?", "acceptedAnswer": { "@type": "Answer", "text": "Kyllä, autossa käyvät yleisimmät maksukortit ja lähimaksu. Myös käteinen ja yrityksille lasku käyvät." } },
+          { "@type": "Question", "name": "Ajaako taksi myös Mikkelin ulkopuolelle?", "acceptedAnswer": { "@type": "Answer", "text": "Ajaa. Pidemmät matkat esimerkiksi Savonlinnaan, Kuopioon, Lahteen tai Helsinkiin onnistuvat sopimuksen mukaan – sovi matkasta etukäteen puhelimitse." } },
+          { "@type": "Question", "name": "Onko lastenistuinta saatavilla?", "acceptedAnswer": { "@type": "Answer", "text": "On. Lastenistuin on saatavilla ennakkovarauksella – mainitse tarve varauksen yhteydessä." } }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 
@@ -494,7 +600,7 @@
       <div class="alatunniste__ruudukko">
         <div>
           <a href="index.html" class="logo" style="margin-bottom:16px">
-            <img class="logo__kuva" src="kuvat/Headerlogo.png" alt="Taksi Mikkeli – VO-LA Verner Oy" width="352" height="150">
+            <img class="logo__kuva" src="kuvat/Headerlogo.png" alt="Taksi Mikkeli – VO-LA Verner Oy" width="352" height="150" loading="lazy" decoding="async">
           </a>
           <p style="font-size:0.94rem">
             VO-LA Verner Oy – paikallinen taksipalvelu Mikkelissä. Luotettavat kyydit arkeen, juhlaan,
@@ -518,7 +624,7 @@
           <ul>
             <li>Puhelin: <a href="tel:+358405118663">040 511 8663</a></li>
             <li>Sähköposti: <a href="mailto:mikko@taksimikkeli.com">mikko@taksimikkeli.com</a></li>
-            <li>Sivusto: www.taksimikkeli.com</li>
+            <li>Sivusto: taksimikkeli.com</li>
             <li>Mikkeli, Suomi</li>
           </ul>
         </div>
@@ -535,7 +641,7 @@
 
       <div class="alatunniste__pohja">
         <span>© <span data-vuosi></span> VO-LA Verner Oy</span>
-        <span><a href="admin.html">Ylläpito</a></span>
+        <span><a href="admin.html" rel="nofollow">Ylläpito</a></span>
       </div>
     </div>
   </footer>

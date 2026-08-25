@@ -12,7 +12,11 @@ Taxi/
 ├── index.html              Etusivu: hero, palvelut, Kela-taksi, UKK, varauslomake
 ├── kuljettajat.html        Kuljettajien esittelysivu (haku, suodatus, modaali)
 ├── admin.html              Ylläpito: kuljettajien lisäys, muokkaus ja poisto
-├── kuvat/                  Logo, sivuston valokuvat ja kuljettajien kuvat
+├── robots.txt              Ohje hakukoneroboteille + sivukartan osoite
+├── sitemap.xml             Sivukartta hakukoneille
+├── site.webmanifest        Sovelluskuvakkeet ja teemaväri (Android)
+├── favicon.ico             Varmuuskopio juuressa – Google hakee kuvakkeen täältä
+├── kuvat/                  Logo, kuvakkeet, valokuvat ja kuljettajien kuvat
 ├── css/
 │   └── style.css           Koko sivuston tyylit + responsiivisuus
 └── js/
@@ -28,7 +32,11 @@ Taxi/
 | Tiedosto                      | Käyttö                                                  | Koko   |
 | ----------------------------- | ------------------------------------------------------- | ------ |
 | `kuvat/Headerlogo.png`        | Logo navipalkissa ja alatunnisteessa, linkki etusivulle | 22 kt  |
-| `kuvat/favicon.png`           | Selaimen välilehden kuvake                              | 10 kt  |
+| `kuvat/favicon.ico`           | Selaimen välilehti, vanhat selaimet (16/32/48 px)       | 4 kt   |
+| `kuvat/favicon-32.png`        | Selaimen välilehti (32 px)                              | 1 kt   |
+| `kuvat/favicon.png`           | Hakutuloksen kuvake ja sovelluskuvake (512 px)          | 41 kt  |
+| `kuvat/apple-touch-icon.png`  | iPhonen ja iPadin kotinäytön kuvake (180 px)            | 9 kt   |
+| `kuvat/og-kuva.jpg`           | Some-jakojen esikatselukuva (1200 × 630)                | 102 kt |
 | `kuvat/taksi-satama.jpg`      | Etusivun hero + kuljettajasivun otsikkotausta           | 209 kt |
 | `kuvat/taksi-jarvi.jpg`       | "Miksi valita" -osion taustakuva                        | 146 kt |
 | `kuvat/mikko-muttilainen.jpg` | Mikon kuva kuljettajakortissa                           | 140 kt |
@@ -41,6 +49,65 @@ olennaista mobiilikäyttäjille.
 Logon taustan sävy on sama `#071923` kuin sivuston tumman palkin, joten se
 sulautuu siihen saumattomasti. Siksi navipalkki on läpinäkymätön eikä
 läpikuultava – muuten logon ympärille jäisi näkyvä laatikko.
+
+## Kuvakkeet
+
+Kaikki kuvakkeet on tehty samasta logosta `kuvat/Headerlogo.png`, joten ne
+näyttävät samalta kuin navipalkin logo:
+
+- **Pienet koot** (16–48 px, selaimen välilehti) näyttävät vain logon tiekuvion.
+  Koko logo teksteineen menisi tässä koossa mössöksi.
+- **Isot koot** (180 px ja 512 px, hakutulos ja kotinäyttö) näyttävät koko
+  logon tunnuksen `VOLA VERNER` kera, taustana sama `#071923`.
+
+Kuvakkeet luodaan uudelleen ajamalla logo `kuvat/Headerlogo.png` samoilla
+rajauksilla: tiekuvio on alueella (37, 9)–(206, 140) ja koko logo alueella
+(37, 9)–(324, 140). Vanha kuvake on tallessa nimellä
+`kuvat/alkuperaiset/favicon-vanha.png`.
+
+Google hakee hakutuloksen kuvakkeen myös osoitteesta `/favicon.ico`, siksi
+tiedostosta on kopio sivuston juuressa.
+
+## Hakukoneoptimointi
+
+Jokaisella julkisella sivulla on:
+
+- **Otsikko ja kuvaus** – yksilöllinen `<title>` ja `<meta name="description">`
+- **Kanoninen osoite** – `<link rel="canonical">` estää sisällön näkymisen
+  kahteen kertaan (esim. `www`-osoitteella ja ilman)
+- **Some-esikatselu** – Open Graph- ja Twitter-tagit sekä kuva `kuvat/og-kuva.jpg`.
+  Kun linkki jaetaan WhatsAppissa tai Facebookissa, näkyy auto ja puhelinnumero.
+- **Rakenteinen data** (JSON-LD, `application/ld+json`):
+  - Etusivulla `LocalBusiness` + `TaxiService`: yritys, puhelin, sähköposti,
+    toimialue, maksutavat ja palveluluettelo
+  - Etusivulla `FAQPage`: UKK-osion kysymykset ja vastaukset
+  - Kuljettajasivulla `BreadcrumbList`: murupolku Etusivu › Kuljettajat
+- **Ylläpitosivu piilotettu** hakukoneilta merkinnällä
+  `<meta name="robots" content="noindex, nofollow">` ja linkeissä `rel="nofollow"`
+
+Sivuston juuressa ovat lisäksi `robots.txt` ja `sitemap.xml`.
+
+**Osoite on koodissa muodossa `https://taksimikkeli.com`** – ilman `www`-etuliitettä.
+Jos domain vaihtuu, korvaa se HTML-tiedostoista sekä tiedostoista `robots.txt` ja
+`sitemap.xml`.
+
+Aseta webhotellin asetuksissa `www.taksimikkeli.com` ohjautumaan pysyvästi
+(301-uudelleenohjaus) osoitteeseen `https://taksimikkeli.com`. Muuten sama
+sivusto on olemassa kahdessa osoitteessa, ja hakukone joutuu arvaamaan kumpi
+on oikea. Sama koskee `http`-osoitetta: sen pitää ohjautua `https`-osoitteeseen.
+
+### Vielä täydennettävää
+
+Rakenteisesta datasta puuttuu tietoja, joita ei ollut saatavilla. Ne kannattaa
+lisätä `index.html`-tiedoston `<script type="application/ld+json">`-lohkoon:
+
+- `streetAddress` – yrityksen katuosoite
+- `openingHoursSpecification` – aukioloajat
+- `sameAs` – Google-yritysprofiilin ja Facebookin osoitteet
+- `geo` – tarkat koordinaatit (nyt Mikkelin keskusta)
+
+Rakenteisen datan voi tarkistaa julkaisun jälkeen osoitteessa
+<https://search.google.com/test/rich-results>.
 
 ## Julkaistu sisältö vs. luonnos
 
@@ -225,3 +292,9 @@ sisältö ei voi rikkoa sivun rakennetta.
       (myös roskapostikansio) – Formspree voi pyytää vahvistamaan lomakkeen
       ensimmäisellä lähetyskerralla
 - [ ] Vaihda Formspreen vastaanottajaksi Mikon sähköposti, kun sivusto siirtyy hänelle
+- [ ] Tarkista, että sivuston osoite on oikea tiedostoissa `robots.txt`,
+      `sitemap.xml` ja HTML-tiedostojen `canonical`- ja `og:url`-kohdissa
+- [ ] Täydennä rakenteiseen dataan katuosoite, aukioloajat ja some-osoitteet
+- [ ] Lisää sivusto Google Search Consoleen ja lähetä `sitemap.xml`
+- [ ] Luo tai päivitä Google-yritysprofiili – paikallisessa haussa se painaa
+      enemmän kuin mikään sivuston tekninen yksityiskohta
