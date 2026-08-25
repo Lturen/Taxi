@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kuljettajat – Taksi Mikkeli | VO-LA Verner Oy</title>
+  <meta name="description" content="Tutustu Taksi Mikkelin kuljettajiin: kokemus, autot, kielet ja erikoisalat. Soita suoraan kuljettajalle numeroon 040 511 8663.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/png" href="kuvat/favicon.png">
+</head>
+<body>
+
+  <!-- ============ NAVIGAATIO ============ -->
+  <header class="navi">
+    <div class="kontti navi__sisalto">
+      <a href="index.html" class="logo">
+        <img class="logo__kuva" src="kuvat/Headerlogo.png" alt="Taksi Mikkeli – VO-LA Verner Oy" width="352" height="150">
+      </a>
+
+      <button class="navi__nappi" aria-label="Avaa valikko" aria-expanded="false" aria-controls="paavalikko">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="navi__linkit" id="paavalikko" aria-label="Päävalikko">
+        <a href="index.html">Etusivu</a>
+        <a href="index.html#palvelut">Palvelut</a>
+        <a href="index.html#kela">Kela-taksi</a>
+        <a href="kuljettajat.html" class="aktiivinen">Kuljettajat</a>
+        <a href="index.html#ukk">UKK</a>
+        <a href="index.html#yhteystiedot">Yhteystiedot</a>
+        <a href="tel:+358405118663" class="navi__puhelin">📞 040 511 8663</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ SIVUN OTSIKKO ============ -->
+    <section class="sivuotsikko">
+      <div class="kontti">
+        <p class="murupolku"><a href="index.html">Etusivu</a> / Kuljettajat</p>
+        <h1>Kuljettajat</h1>
+        <p>
+          Taksi Mikkelissä jokainen kyyti ajetaan nimellä ja kasvoilla. Tutustu kuljettajaan,
+          autoon ja erikoisosaamiseen – ja soita halutessasi suoraan.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ KULJETTAJALISTA ============ -->
+    <section>
+      <div class="kontti">
+
+        <!-- Suodattimet -->
+        <div class="suodatin">
+          <label for="haku" class="visually-hidden" style="position:absolute; left:-9999px">Hae kuljettajaa</label>
+          <input type="search" id="haku" placeholder="🔍 Hae nimellä, autolla tai erikoisalalla">
+
+          <label for="erikoisala-suodatin" style="position:absolute; left:-9999px">Suodata erikoisalan mukaan</label>
+          <select id="erikoisala-suodatin">
+            <option value="">Kaikki erikoisalat</option>
+          </select>
+
+          <label for="jarjestys" style="position:absolute; left:-9999px">Järjestys</label>
+          <select id="jarjestys">
+            <option value="nimi">Järjestä: nimi (A–Ö)</option>
+            <option value="kokemus">Järjestä: kokemus</option>
+            <option value="auto">Järjestä: auto</option>
+          </select>
+        </div>
+
+        <p id="tulosmaara" style="text-align:center; color:var(--teksti-vaalea); margin-bottom:26px" aria-live="polite"></p>
+
+        <!-- Kuljettajakortit luodaan JavaScriptillä -->
+        <div class="kuljettajat-ruudukko" id="kuljettajat-lista"></div>
+      </div>
+    </section>
+
+    <!-- ============ TIETOA KULJETTAJISTA ============ -->
+    <section class="miksi">
+      <div class="kontti miksi__ruudukko">
+        <div>
+          <span class="yla-teksti">Ammattitaito</span>
+          <h2>Taksinkuljettajan ajolupa ja paikallistuntemus</h2>
+          <p>
+            Taksinkuljettajan ajolupa edellyttää hyväksyttyä koetta, terveystarkastusta ja
+            nuhteettomuutta. Sen lisäksi tärkeintä on paikallistuntemus: Mikkelin seudun reitit,
+            osoitteet ja talvikelit tulevat tutuiksi vain ajamalla.
+          </p>
+          <p style="margin-top:24px">
+            <a href="index.html#yhteystiedot" class="nappi nappi--ensisijainen">Varaa kyyti</a>
+          </p>
+        </div>
+
+        <div class="miksi__lista">
+          <div class="miksi__kohta">
+            <strong>Taksinkuljettajan ajolupa</strong>
+            <span>Voimassa oleva Traficomin myöntämä ajolupa.</span>
+          </div>
+          <div class="miksi__kohta">
+            <strong>Paikallistuntemus</strong>
+            <span>Mikkelin seudun reitit ja osoitteet tuttuja.</span>
+          </div>
+          <div class="miksi__kohta">
+            <strong>Kela-kyydit</strong>
+            <span>Kelan korvaamat matkat sujuvat rutiinilla.</span>
+          </div>
+          <div class="miksi__kohta">
+            <strong>Siisti auto</strong>
+            <span>Hyvin huollettu ja siisti Mercedes.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="vaalea-tausta">
+      <div class="kontti osion-otsikko" style="margin-bottom:0">
+        <span class="yla-teksti">Tarvitsetko kyydin?</span>
+        <h2>Soita, niin sovitaan kyyti</h2>
+        <p>
+          Kiireellisissä kyydeissä soitto on nopein tapa. Ennakkovaraukset, Kela-kyydit ja
+          pidemmät matkat sovitaan samalla puhelulla.
+        </p>
+        <p style="margin-top:22px; display:flex; gap:12px; flex-wrap:wrap; justify-content:center">
+          <a href="tel:+358405118663" class="nappi nappi--ensisijainen">📞 040 511 8663</a>
+          <a href="index.html#varaus" class="nappi nappi--tumma">Varaa lomakkeella</a>
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ MODAALI: kuljettajan tiedot ============ -->
+  <div class="modaali" id="kuljettaja-modaali" role="dialog" aria-modal="true" aria-labelledby="modaali-otsikko">
+    <div class="modaali__sisalto">
+      <button class="modaali__sulje" type="button" aria-label="Sulje">✕</button>
+      <div id="modaali-sisus"></div>
+    </div>
+  </div>
+
+  <!-- ============ ALATUNNISTE ============ -->
+  <footer class="alatunniste">
+    <div class="kontti">
+      <div class="alatunniste__ruudukko">
+        <div>
+          <a href="index.html" class="logo" style="margin-bottom:16px">
+            <img class="logo__kuva" src="kuvat/Headerlogo.png" alt="Taksi Mikkeli – VO-LA Verner Oy" width="352" height="150">
+          </a>
+          <p style="font-size:0.94rem">
+            VO-LA Verner Oy – paikallinen taksipalvelu Mikkelissä. Luotettavat kyydit arkeen, juhlaan,
+            Kela-matkoihin ja ennakkovarauksiin.
+          </p>
+        </div>
+
+        <div>
+          <h4>Sivut</h4>
+          <ul>
+            <li><a href="index.html">Etusivu</a></li>
+            <li><a href="index.html#palvelut">Palvelut</a></li>
+            <li><a href="kuljettajat.html">Kuljettajat</a></li>
+            <li><a href="index.html#ukk">Usein kysyttyä</a></li>
+            <li><a href="admin.html">Ylläpito</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Yhteystiedot</h4>
+          <ul>
+            <li>Puhelin: <a href="tel:+358405118663">040 511 8663</a></li>
+            <li>Sähköposti: <a href="mailto:mikko@taksimikkeli.com">mikko@taksimikkeli.com</a></li>
+            <li>Mikkeli, Suomi</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Kela-taksi</h4>
+          <ul>
+            <li>Tilaus: <a href="tel:0800415700">0800 415 700</a></li>
+            <li>Auton numero: 12944</li>
+            <li>Puhelu on ilmainen</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="alatunniste__pohja">
+        <span>© <span data-vuosi></span> VO-LA Verner Oy</span>
+        <span><a href="admin.html">Ylläpito</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/kuljettajat.js"></script>
+  <script src="js/kuljettajat-data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/kuljettajat-sivu.js"></script>
+</body>
+</html>

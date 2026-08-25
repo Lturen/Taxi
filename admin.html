@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ylläpito – VO-LA Verner Oy</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/png" href="kuvat/favicon.png">
+</head>
+<body class="admin-body">
+
+  <!-- ============ KIRJAUTUMINEN ============ -->
+  <div class="kirjautuminen" id="kirjautumisnakyma">
+    <form class="kirjautuminen__kortti" id="kirjautumislomake" novalidate>
+      <a href="index.html" class="logo" style="margin-bottom:22px; color:var(--teksti)">
+        <img class="logo__kuva" src="kuvat/Headerlogo.png" alt="Taksi Mikkeli – VO-LA Verner Oy" width="352" height="150">
+      </a>
+      <h1>Ylläpito</h1>
+      <p>Kirjaudu sisään hallitaksesi kuljettajia.</p>
+
+      <div id="kirjautumis-ilmoitus" aria-live="polite"></div>
+
+      <div class="kentta">
+        <label for="kayttaja">Käyttäjätunnus</label>
+        <input type="text" id="kayttaja" autocomplete="username" value="admin">
+      </div>
+
+      <div class="kentta">
+        <label for="salasana">Salasana</label>
+        <input type="password" id="salasana" autocomplete="current-password">
+      </div>
+
+      <button type="submit" class="nappi nappi--ensisijainen" style="width:100%">Kirjaudu sisään</button>
+
+      <p class="kentta__vihje" style="text-align:center; margin-top:16px">
+        Tunnukset: <strong>admin</strong> / <strong>taksi2026</strong><br>
+        Tunnus vaihdetaan tiedostosta <code>js/admin.js</code>. Huomaa, että kirjautuminen
+        tapahtuu selaimessa – se estää vahingossa muokkaamisen, mutta ei korvaa
+        palvelinpuolen suojausta.
+      </p>
+      <p style="text-align:center; margin-top:14px">
+        <a href="index.html" style="font-size:0.9rem">← Takaisin sivustolle</a>
+      </p>
+    </form>
+  </div>
+
+  <!-- ============ HALLINTAPANEELI ============ -->
+  <div id="hallintanakyma" hidden>
+
+    <header class="admin-yla">
+      <div class="kontti admin-yla__sisalto">
+        <a href="index.html" class="logo">
+          <img class="logo__kuva" src="kuvat/Headerlogo.png" alt="Taksi Mikkeli – VO-LA Verner Oy" width="352" height="150">
+          <span class="logo__lisa">Ylläpito</span>
+        </a>
+        <div style="display:flex; gap:10px; flex-wrap:wrap">
+          <a href="kuljettajat.html?esikatselu" class="nappi nappi--pieni nappi--toissijainen" target="_blank" rel="noopener">Esikatsele ↗</a>
+          <a href="kuljettajat.html" class="nappi nappi--pieni nappi--toissijainen" target="_blank" rel="noopener">Julkaistu sivusto ↗</a>
+          <button type="button" class="nappi nappi--pieni nappi--ensisijainen" id="uloskirjaus">Kirjaudu ulos</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="kontti" style="padding-top:32px; padding-bottom:60px">
+
+      <h1 style="font-size:clamp(1.6rem,4vw,2.2rem); margin-bottom:8px">Kuljettajien hallinta</h1>
+      <p style="color:var(--teksti-vaalea); margin-bottom:28px">
+        Lisää, muokkaa ja poista kuljettajia. Muutokset tallentuvat luonnokseksi tähän selaimeen –
+        sivuston kävijöille ne tulevat näkyviin, kun painat <strong>Julkaise sivustolle</strong>.
+      </p>
+
+      <!-- Julkaisemattomat muutokset -->
+      <div class="julkaisupalkki" id="julkaisupalkki" hidden>
+        <div>
+          <strong id="julkaisupalkki-otsikko">Sinulla on julkaisemattomia muutoksia</strong>
+          <p>Kävijät näkevät edelleen vanhan version, kunnes julkaiset muutokset.</p>
+        </div>
+        <button type="button" class="nappi nappi--ensisijainen" id="julkaise-nappi">🚀 Julkaise sivustolle</button>
+      </div>
+
+      <div class="julkaisupalkki" id="ajantasalla-palkki" style="background:#e6f7ed; border-color:#b7e6c9; border-left-color:#15703c" hidden>
+        <div>
+          <strong>Sivusto on ajan tasalla</strong>
+          <p>Julkaistu sisältö vastaa luonnostasi.</p>
+        </div>
+      </div>
+
+      <!-- Mittarit -->
+      <div class="mittarit">
+        <div class="mittari">
+          <b id="mittari-maara">0</b>
+          <span>kuljettajaa yhteensä</span>
+        </div>
+        <div class="mittari">
+          <b id="mittari-kokemus">0</b>
+          <span>vuotta kokemusta yhteensä</span>
+        </div>
+        <div class="mittari">
+          <b id="mittari-erikoisalat">0</b>
+          <span>eri erikoisalaa</span>
+        </div>
+        <div class="mittari">
+          <b id="mittari-kielet">0</b>
+          <span>puhuttua kieltä</span>
+        </div>
+        <div class="mittari">
+          <b id="mittari-tila">0 kt</b>
+          <span>tallennustilaa käytössä (kuvat mukaan lukien)</span>
+        </div>
+      </div>
+
+      <!-- Lomake -->
+      <section class="admin-paneeli">
+        <h2 id="lomake-otsikko">Lisää uusi kuljettaja</h2>
+        <p id="lomake-kuvaus">Täytä kuljettajan tiedot. Tähdellä merkityt kentät ovat pakollisia.</p>
+
+        <div id="admin-ilmoitus" aria-live="polite"></div>
+
+        <form id="kuljettajalomake" novalidate>
+          <input type="hidden" id="kuljettaja-id">
+
+          <div class="rivi">
+            <div class="kentta">
+              <label for="k-nimi">Nimi *</label>
+              <input type="text" id="k-nimi" required placeholder="Esim. Matti Meikäläinen">
+              <span class="kentta__virhe">Anna kuljettajan nimi.</span>
+            </div>
+            <div class="kentta">
+              <label for="k-titteli">Titteli</label>
+              <input type="text" id="k-titteli" placeholder="Kuljettaja / Taksiyrittäjä">
+            </div>
+          </div>
+
+          <div class="rivi">
+            <div class="kentta">
+              <label for="k-puhelin">Puhelin *</label>
+              <input type="tel" id="k-puhelin" required placeholder="040 511 8663">
+              <span class="kentta__virhe">Anna kelvollinen puhelinnumero.</span>
+            </div>
+            <div class="kentta">
+              <label for="k-sahkoposti">Sähköposti</label>
+              <input type="email" id="k-sahkoposti" placeholder="mikko@taksimikkeli.com">
+              <span class="kentta__virhe">Tarkista sähköpostiosoite.</span>
+            </div>
+          </div>
+
+          <div class="rivi">
+            <div class="kentta">
+              <label for="k-auto">Auto</label>
+              <input type="text" id="k-auto" placeholder="Esim. Mercedes-Benz E-sarja">
+            </div>
+            <div class="kentta">
+              <label for="k-autonumero">Auton numero</label>
+              <input type="text" id="k-autonumero" placeholder="Esim. 12944">
+            </div>
+          </div>
+
+          <div class="rivi">
+            <div class="kentta">
+              <label for="k-kokemus">Kokemus (vuotta)</label>
+              <input type="number" id="k-kokemus" min="0" max="60" placeholder="Esim. 12">
+              <span class="kentta__virhe">Anna luku väliltä 0–60.</span>
+            </div>
+            <div class="kentta">
+              <label for="k-paivystys">Päivystysaika</label>
+              <input type="text" id="k-paivystys" placeholder="Esim. ma–pe 06–22 tai 24/7">
+            </div>
+          </div>
+
+          <div class="rivi">
+            <div class="kentta">
+              <label for="k-kielet">Kielet</label>
+              <input type="text" id="k-kielet" placeholder="suomi, englanti, ruotsi">
+              <span class="kentta__vihje">Erota pilkulla.</span>
+            </div>
+            <div class="kentta">
+              <label for="k-erikoisalat">Erikoisalat</label>
+              <input type="text" id="k-erikoisalat" placeholder="Kela-kyydit, Pitkät matkat">
+              <span class="kentta__vihje">Erota pilkulla. Nämä näkyvät kortissa tageina.</span>
+            </div>
+          </div>
+
+          <!-- Kuva: joko tiedostosta (tallentuu suoraan kortin tietoihin) tai verkko-osoitteesta -->
+          <div class="kentta">
+            <label for="k-kuvatiedosto">Kuva</label>
+
+            <div class="kuvakentta">
+              <div class="kuvapudotus" id="kuvapudotus" tabindex="0" role="button"
+                   aria-label="Valitse kuva tietokoneelta tai raahaa kuva tähän">
+                <span class="kuvapudotus__ikoni" aria-hidden="true">📷</span>
+                <strong>Valitse kuva tietokoneelta</strong>
+                <span class="kuvapudotus__vihje">tai raahaa kuvatiedosto tähän · JPG, PNG, WEBP</span>
+              </div>
+
+              <div class="kuvaesikatselu" id="kuvaesikatselu" hidden>
+                <img id="kuvaesikatselu-kuva" alt="Kuljettajan kuvan esikatselu">
+                <div>
+                  <p id="kuvaesikatselu-tieto" class="kentta__vihje" style="margin:0 0 10px"></p>
+                  <button type="button" class="nappi nappi--pieni nappi--vaara" id="poista-kuva-nappi">Poista kuva</button>
+                </div>
+              </div>
+            </div>
+
+            <input type="file" id="k-kuvatiedosto" accept="image/*" hidden>
+
+            <span class="kentta__vihje">
+              Kuva tallennetaan suoraan kuljettajan tietoihin (base64), joten sitä ei tarvitse
+              olla verkossa. Kuva pienennetään automaattisesti enintään 800 pikselin levyiseksi.
+            </span>
+            <span class="kentta__virhe" id="kuva-virhe">Valitse kuvatiedosto (JPG, PNG tai WEBP).</span>
+          </div>
+
+          <div class="kentta">
+            <label for="k-kuva">…tai kuvan osoite verkossa (valinnainen)</label>
+            <input type="url" id="k-kuva" placeholder="https://... – jätä tyhjäksi, jolloin näytetään nimikirjaimet">
+            <span class="kentta__vihje">Jos valitset kuvan tiedostosta, tätä kenttää ei tarvita.</span>
+          </div>
+
+          <div class="kentta">
+            <label for="k-kuvaus">Esittelyteksti</label>
+            <textarea id="k-kuvaus" placeholder="Lyhyt esittely kuljettajasta, joka näkyy kortissa."></textarea>
+          </div>
+
+          <div style="display:flex; gap:12px; flex-wrap:wrap">
+            <button type="submit" class="nappi nappi--ensisijainen" id="tallenna-nappi">Lisää kuljettaja</button>
+            <button type="button" class="nappi nappi--tumma" id="peruuta-nappi" hidden>Peruuta muokkaus</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Taulukko -->
+      <section class="admin-paneeli">
+        <h2>Kuljettajat</h2>
+        <p>Muokkaa tai poista kuljettajia. Muista julkaista muutokset, jotta ne näkyvät kävijöille.</p>
+
+        <div class="admin-tyokalut">
+          <input type="search" id="admin-haku" placeholder="🔍 Hae kuljettajaa"
+                 style="padding:10px 16px; border:1px solid var(--raja); border-radius:999px; font-family:inherit; min-width:220px">
+          <button type="button" class="nappi nappi--pieni nappi--tumma" id="vie-nappi">⬇ Vie varmuuskopio</button>
+          <button type="button" class="nappi nappi--pieni nappi--tumma" id="tuo-nappi">⬆ Tuo varmuuskopio</button>
+          <input type="file" id="tuo-tiedosto" accept="application/json,.json" hidden>
+          <button type="button" class="nappi nappi--pieni nappi--tumma" id="esimerkit-nappi">＋ Esimerkkikuljettajat</button>
+          <button type="button" class="nappi nappi--pieni nappi--tumma" id="palauta-nappi">↺ Hylkää muutokset</button>
+          <button type="button" class="nappi nappi--pieni nappi--vaara" id="tyhjenna-nappi">🗑 Poista kaikki</button>
+        </div>
+
+        <div class="taulukko-kaari">
+          <table class="admin-taulukko">
+            <thead>
+              <tr>
+                <th scope="col">Kuljettaja</th>
+                <th scope="col">Puhelin</th>
+                <th scope="col">Auto</th>
+                <th scope="col">Kokemus</th>
+                <th scope="col">Erikoisalat</th>
+                <th scope="col">Toiminnot</th>
+              </tr>
+            </thead>
+            <tbody id="admin-taulukko-runko"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Esikatselu -->
+      <section class="admin-paneeli">
+        <h2>Esikatselu</h2>
+        <p>Näin kortit näyttävät julkaisun jälkeen. Kuvat, joita ei ole vielä kopioitu kuvat-kansioon, näkyvät nimikirjaimina.</p>
+        <div class="kuljettajat-ruudukko" id="admin-esikatselu"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ============ MODAALI: julkaisuohje ============ -->
+  <div class="modaali" id="julkaisu-modaali" role="dialog" aria-modal="true" aria-labelledby="julkaisu-otsikko">
+    <div class="modaali__sisalto">
+      <button class="modaali__sulje" type="button" id="julkaisu-sulje" aria-label="Sulje">✕</button>
+
+      <h2 id="julkaisu-otsikko">Tiedostot ladattiin</h2>
+      <p style="color:var(--teksti-vaalea); margin:8px 0 20px">
+        Selain latasi alla olevat tiedostot. Kopioi ne sivuston kansioon, niin kuljettajat ja
+        kuvat näkyvät kaikille kävijöille.
+      </p>
+
+      <div class="julkaisuohje">
+        <div class="tiedostolista" id="julkaisu-tiedostot"></div>
+
+        <ol>
+          <li>Avaa selaimen <strong>Ladatut tiedostot</strong> -kansio.</li>
+          <li>Siirrä <code>kuljettajat.js</code> sivuston kansioon <code>js/</code> ja korvaa vanha tiedosto.</li>
+          <li>Siirrä kuvatiedostot (.jpg) sivuston kansioon <code>kuvat/</code>.</li>
+          <li>Päivitä sivu selaimessa (Ctrl+F5), niin muutokset näkyvät.</li>
+        </ol>
+
+        <p class="kentta__vihje">
+          Jos selain kysyy lupaa useiden tiedostojen lataamiseen, valitse <strong>Salli</strong>.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/kuljettajat.js"></script>
+  <script src="js/kuljettajat-data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
